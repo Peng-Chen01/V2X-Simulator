@@ -1,0 +1,5 @@
+packet_id,metric,value,node,hop_enter
+2430,time_to_area_s,0.007634,veh_6,1
+2874,time_to_area_s,0.010616,veh_6,1
+3356,time_to_area_s,0.007954,veh_9,1
+3862,time_to_area_s,0.006286,veh_9,1

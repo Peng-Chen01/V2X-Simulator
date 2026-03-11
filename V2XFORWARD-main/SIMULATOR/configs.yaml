@@ -1,0 +1,84 @@
+simulation_duration: 150.0          # Simülasyonun toplam süresi (saniye)
+step_length: 0.1                    # Her bir SUMO adımının uzunluğu (saniye)
+sumo_cfg_file: "SUMO/map.sumo.cfg"       # SUMO konfigürasyon dosyasının adı
+sumo_gui: true                      # SUMO GUI ile başlasın mı?
+random_seed: 42                     # Rastgelelik için seed
+traci_port: 8813
+
+# Channel and PHY settings
+noise_dbm: -100.0
+tx_power_dbm: 20.0
+sensitivity_dbm: -85.0
+tx_antenna_gain_dbm: 0
+rx_antenna_gain_dbm: 0
+tx_range: 400.0
+
+propagation_model: "LogDistance"
+log_distance_exponent: 2.0
+path_loss_at_reference: 50.0
+reference_distance: 1.0
+channel_frequency_ghz: 5.9
+
+# MAC settings
+slot_time: 0.000013
+cw_min: 4
+cw_max: 1024
+max_retransmissions: 4
+phy_overhead_time: 0.0008
+sifs: 0.000032
+difs: 0.000058
+ack_size_bytes: 14
+collision_probability: 0.05
+
+# Packet settings
+data_rate_mbps: 6
+Beacon_packet_size: 64
+beacon_slot: 1.0
+
+# Crash scenario
+crash_edge: "208131990"
+crash_route1: "208131986#0 -208131986#0 -928948412 -79264935#3 -79264935#2 -79264935#1 -79264935#0 79264932 208131990 79264929 79264928#0 79264928#1 79264928#2 79264928#3 79264928#4 79264928#5 79264928#6 79264928#7 79264928#8 79264928#9 1288290783#0 1288290783#1 956216188#0 956216188#1 356778528#0 356778528#1 356778528#2 356778528#3 1009365870#0 1009365870#1 208131994#0 509605385#0 -128073698#2 -128073698#1"
+crash_route2: "208131986#0 -208131986#0 -928948412 -79264935#3 -79264935#2 -79264935#1 -79264935#0 79264932 208131990 79264929 79264928#0 79264928#1 79264928#2 79264928#3 79264928#4 79264928#5 79264928#6 79264928#7 79264928#8 79264928#9 1288290783#0 1288290783#1 956216188#0 956216188#1 356778528#0 356778528#1 356778528#2 356778528#3 1009365870#0 1009365870#1 208131994#0 509605385#0 -128073698#2 -128073698#1"
+
+# Crash Event Alert Settings
+event_period_s: 2.0        # how often to re-issue the alert
+event_repeat_count: 5      # how many alerts total (1 original + 4 repeats)
+
+# Log Files
+log_level: INFO
+log_sumo_path: "sumo_log.txt"
+log_running_path: "run_log.txt"
+
+debug_logging: True
+
+# Network Settings
+routing_algorithm: CBF        # options: FLOOD_AREA, CBF, CBF_SCF
+log_level: DEBUG                 # so we can see every hop
+use_hop_ttl: false     # <-- turn off TTL gating entirely
+
+max_hops: 10                     # Maximum avaliable hop count
+
+default_ttl_hops: 8
+default_ttl_time: 20      # seconds
+
+
+# CBF Parameters --
+cbf_Tmax      :   0.15
+min_progress_m:   10.0
+max_event_hops:   12
+cbf_radius    :   400.0
+
+cbf_Tmin: 0.002
+cbf_jitter_ms: 20.0
+
+
+# Flood Parameters --
+flood_area_stop_at_boundary: true  # don't forward once inside the area
+flood_area_fill_hops: 0            # set >0 if you want a small fill inside the area
+
+# Destination area
+
+# dest_center: [1950.0, 2136.44] 
+dest_center: [1406.0, 1790.44]   
+dest_radius_m: 150.0
+
